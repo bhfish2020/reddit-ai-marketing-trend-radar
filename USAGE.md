@@ -32,9 +32,32 @@ python trend_radar.py
 
 The script prints public post links and metadata for private review. It is not intended to copy Reddit content into public posts.
 
+## RSS fallback: daily ideas without credentials
+
+While API approval is pending, run the public RSS puller:
+
+```bash
+python3 rss_trend_pull.py
+```
+
+Optional custom output path:
+
+```bash
+python3 rss_trend_pull.py --out output/today.md
+```
+
+This creates a Markdown brief with:
+
+- repeated topic signals
+- top carousel candidates
+- source links
+- suggested AI marketing angles
+- hook ideas
+
 ## Operating rules
 
-- Use approved Reddit API credentials only.
+- Use approved Reddit API credentials for API endpoints.
+- RSS fallback is only for public feeds and broad trend discovery.
 - Respect Reddit rate limits.
 - Keep usage low-volume.
 - Do not post, comment, vote, or message users.

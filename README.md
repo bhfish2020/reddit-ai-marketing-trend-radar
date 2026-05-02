@@ -87,6 +87,26 @@ The app is designed to be:
 
 All Reddit API access should use Reddit-approved credentials and comply with Reddit's Developer Terms, Data API Terms, Responsible Builder Policy, and applicable documentation.
 
+## No-credential RSS fallback
+
+While waiting for Reddit Data API approval, this repository also includes `rss_trend_pull.py`, a no-login public RSS trend puller.
+
+It reads public Reddit RSS feeds such as:
+
+- `https://www.reddit.com/r/SEO/top/.rss?t=week`
+- `https://www.reddit.com/r/marketing/hot/.rss`
+- `https://www.reddit.com/r/ChatGPT/rising/.rss`
+
+This fallback is intended only for broad trend discovery and original content planning. It does not bypass authentication for restricted API endpoints and does not scrape private data.
+
+Run:
+
+```bash
+python3 rss_trend_pull.py
+```
+
+Output lands in `output/YYYY-MM-DD-trend-pull.md`.
+
 ## Status
 
-Early approval-request repository. The first implementation is intentionally minimal and read-only.
+Early approval-request repository. The first API implementation is intentionally minimal and read-only. The RSS fallback is usable immediately for daily idea pulls.
